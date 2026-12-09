@@ -1,0 +1,94 @@
+@use './variables' as *;
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	min-width: 320px;
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: $color-bg;
+	color: $color-text;
+	font-family: $font-maine;
+}
+
+button,
+a {
+	font: inherit;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+span,
+p,
+h1,
+h2,
+h3 {
+	cursor: default;
+}
+
+#app {
+	min-height: 100vh;
+}
+
+.header {
+	display: flex;
+	height: 72px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 32px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+	&__brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	&__logo {
+		color: $color-primary;
+		font-weight: 800;
+		width: 56px;
+	}
+
+	&__name {
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	&__author {
+		color: $color-text-muted;
+	}
+}
+
+.sidebar {
+	width: 260px;
+	min-height: calc(100vh - 72px);
+	padding: 24px;
+	background: $color-surface;
+	border-right: 1px solid rgba(255, 255, 255, 0.08);
+
+	&__title {
+		margin: 0 0 24px;
+		color: $color-primary;
+		font-size: 18px;
+		text-transform: uppercase;
+	}
+}
+
+.layout {
+	display: flex;
+}

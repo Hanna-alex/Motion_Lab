@@ -1,0 +1,34 @@
+@use '../../styles/variables' as *;
+
+.navigation {
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__button {
+		width: 100%;
+		padding: 12px;
+		border: 0;
+		border-radius: $radius-base;
+		background: transparent;
+		color: $color-text-muted;
+		text-align: left;
+		transition: $transition-base;
+		cursor: pointer;
+
+		&.is-active {
+			background: rgba(53, 198, 194, 0.15);
+			color: $color-primary;
+		}
+
+		&:hover {
+			background: rgba(53, 198, 194, 0.12);
+			color: $color-primary;
+		}
+	}
+}
