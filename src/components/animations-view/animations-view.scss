@@ -131,7 +131,6 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.animation-info {
-		transition: none;
-		transform: none;
+		animation: none;
 	}
 }
