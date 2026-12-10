@@ -15,9 +15,9 @@ export const animations = [
 	},
 	{
 		id: 'svg-animation',
-		name: 'SVG Amimation',
+		name: 'SVG Animation',
 		module: svgAnimation,
-		title: 'SVG Amimation',
+		title: 'SVG Animation',
 		description: `Анимированный текст с многоцветным градиентом, который плавно переливается, создавая эффект непрерывного движения цвета. 
             Переходы оттенков формируют динамичный визуальный акцент и придают обычному тексту выразительность.`,
 		technologies: ['CSS Linear Gradient', 'background-clip', 'CSS Keyframes'],

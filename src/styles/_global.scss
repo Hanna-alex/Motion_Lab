@@ -10,11 +10,12 @@ html {
 }
 
 body {
-	margin: 0;
+	min-width: 320px;
 	min-height: 100vh;
 	background: $color-bg;
 	color: $color-text;
 	font-family: $font-maine;
+	margin: 0;
 }
 
 button,
@@ -46,10 +47,11 @@ h3 {
 
 .header {
 	display: flex;
-	height: 72px;
+	min-height: 72px;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0 32px;
+	gap: 16px;
+	padding: 12px 32px;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
 	&__brand {
@@ -65,8 +67,6 @@ h3 {
 	}
 
 	&__logo {
-		color: $color-primary;
-		font-weight: 800;
 		width: 56px;
 	}
 
@@ -81,20 +81,114 @@ h3 {
 }
 
 .sidebar {
+	flex: 0 0 260px;
 	width: 260px;
 	min-height: calc(100vh - 72px);
-	padding: 24px;
 	background: $color-surface;
 	border-right: 1px solid rgba(255, 255, 255, 0.08);
+	padding: 24px;
 
 	&__title {
-		margin: 0 0 24px;
 		color: $color-primary;
 		font-size: 18px;
 		text-transform: uppercase;
+		margin: 0 0 24px;
 	}
 }
 
 .layout {
 	display: flex;
+	min-width: 0;
+}
+
+@media (max-width: 768px) {
+	.header {
+		min-height: 64px;
+		padding: 10px 20px;
+
+		&__logo {
+			width: 44px;
+		}
+	}
+
+	.layout {
+		flex-direction: column;
+	}
+
+	.sidebar {
+		flex: none;
+		width: 100%;
+		min-height: 0;
+		padding: 16px 20px 12px;
+		border-right: 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+		&__title {
+			font-size: 13px;
+			letter-spacing: 0.08em;
+			margin-bottom: 12px;
+		}
+	}
+
+	.navigation {
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: thin;
+		scrollbar-color: rgba(53, 198, 194, 0.35) transparent;
+
+		&__list {
+			width: max-content;
+			min-width: 100%;
+			flex-direction: row;
+			gap: 8px;
+			padding: 0 0 6px;
+		}
+
+		&__button {
+			width: auto;
+			padding: 10px 12px;
+			font-size: 14px;
+		}
+	}
+}
+
+@media (max-width: 480px) {
+	.header {
+		min-height: 60px;
+		padding: 8px 16px;
+
+		&__brand {
+			gap: 8px;
+		}
+
+		&__logo {
+			width: 38px;
+		}
+
+		&__name {
+			font-size: 15px;
+		}
+
+		&__author {
+			font-size: 13px;
+		}
+	}
+
+	.sidebar {
+		padding: 14px 16px 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }

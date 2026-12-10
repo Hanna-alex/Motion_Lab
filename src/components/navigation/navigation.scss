@@ -1,6 +1,7 @@
 @use '../../styles/variables' as *;
 
 .navigation {
+	min-width: 0;
 	&__list {
 		display: flex;
 		flex-direction: column;
@@ -12,14 +13,15 @@
 
 	&__button {
 		width: 100%;
-		padding: 12px;
 		border: 0;
 		border-radius: $radius-base;
 		background: transparent;
 		color: $color-text-muted;
 		text-align: left;
+		white-space: nowrap;
 		transition: $transition-base;
 		cursor: pointer;
+		padding: 12px;
 
 		&.is-active {
 			background: rgba(53, 198, 194, 0.15);
@@ -33,7 +35,7 @@
 
 		&:focus-visible {
 			outline: 2px solid $color-secondary;
-			border-radius: $radius-base;
+			outline-offset: 2px;
 		}
 	}
 }

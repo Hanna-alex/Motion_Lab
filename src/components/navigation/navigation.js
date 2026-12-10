@@ -2,12 +2,16 @@ import {animations} from '../../data/animations'
 
 export function createNavigation() {
 	const navigation = document.createElement('nav')
-
 	navigation.className = 'navigation'
+	navigation.setAttribute('aria-label', 'Animation experiments')
+
+	const availableAnimations = animations.filter(
+		({module}) => typeof module?.mount === 'function',
+	)
 
 	navigation.innerHTML = `
         <ul class="navigation__list">
-            ${animations
+            ${availableAnimations
 				.map(
 					({id, name}) => `
             <li class="navigation__item">

@@ -18,34 +18,31 @@
 	}
 
 	&__title {
-		margin: 0;
 		font-size: 32px;
 		font-weight: 700;
+		margin: 0;
 	}
 
 	&__description {
-		margin: 0;
 		color: $color-text-muted;
 		line-height: 1.5;
+		margin: 0;
 	}
 
 	&__content {
 		display: grid;
 		min-height: 400px;
-		margin-top: 32px;
-		padding: 24px;
 		place-items: center;
 		border: 1px solid rgba(255, 255, 255, 0.08);
 		border-radius: $radius-base;
 		background: $color-surface;
 		color: $color-text-muted;
+		padding: 24px;
+		margin-top: 32px;
 	}
 }
 
 .animation-info {
-	padding: 20px 24px;
-	margin-bottom: 20px;
-
 	background: rgba(15, 42, 82, 0.55);
 	border: 1px solid rgba(53, 211, 193, 0.2);
 	border-radius: 12px;
@@ -53,31 +50,34 @@
 	opacity: 0;
 	transform: translateY(12px);
 
+	padding: 20px 24px;
+	margin-bottom: 20px;
+
 	&.is-visible {
 		animation: info-enter 0.6s ease both;
 	}
 
 	&__title {
-		margin: 0 0 8px;
 		color: #f2f7ff;
 		font-size: 30px;
 		font-weight: 700;
 		line-height: 1.2;
+		margin: 0 0 8px;
 	}
 
 	&__subtitle {
-		margin: 0 0 12px;
 		color: #35d3c1;
 		font-size: 17px;
 		font-weight: 600;
 		line-height: 1.4;
+		margin: 0 0 12px;
 	}
 
 	&__description {
-		margin: 0 0 16px;
 		color: $color-text-muted;
 		font-size: 15px;
 		line-height: 1.6;
+		margin: 0 0 16px;
 	}
 
 	&__technologies {
@@ -85,6 +85,8 @@
 		flex-wrap: wrap;
 		gap: 8px;
 		list-style: none;
+		padding: 0;
+		margin: 0;
 	}
 
 	&__technology {
@@ -112,6 +114,16 @@
 }
 
 @media (max-width: 768px) {
+	.animation-view {
+		padding: 24px 20px;
+
+		&__content {
+			min-height: 320px;
+			padding: 20px;
+			margin-top: 20px;
+		}
+	}
+
 	.animation-info {
 		padding: 18px;
 
@@ -129,8 +141,27 @@
 	}
 }
 
+@media (max-widtn: 480px) {
+	.animation-view {
+		padding: 20px 16px;
+
+		.content {
+			min-height: 260px;
+			padding: 16px;
+			margin-top: 20px;
+		}
+	}
+
+	.animation-info {
+		padding: 16px;
+		margin-bottom: 16px;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.animation-info {
-		animation: none;
+		opacity: 1;
+		transform: none;
+		animation: none !important;
 	}
 }
