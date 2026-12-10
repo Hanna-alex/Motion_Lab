@@ -56,6 +56,12 @@ h3 {
 		display: flex;
 		align-items: center;
 		gap: 12px;
+
+		&:focus-visible {
+			padding: 4px 8px;
+			outline: 1px solid $color-secondary;
+			border-radius: $radius-base;
+		}
 	}
 
 	&__logo {
