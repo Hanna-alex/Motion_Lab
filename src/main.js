@@ -9,7 +9,7 @@ const app = document.querySelector('#app')
 const header = document.createElement('header')
 header.className = 'header'
 header.innerHTML = `
-  <a href="/" class="header__brand">
+  <a  class="header__brand">
   <img src="${logoMin}" alt="AH" class="header__logo" />
   
     <span class="header__name">Motion Lab</span>
@@ -19,6 +19,7 @@ header.innerHTML = `
 `
 
 const logo = header.querySelector('.header__brand')
+logo.href = import.meta.env.BASE_URL
 
 const navigation = createNavigation()
 
